@@ -1,0 +1,10 @@
+<%- include('partials-header') %>
+<h1>Configuración de API Keys</h1>
+<section class="card narrow">
+  <form method="post" action="/settings" class="form-grid">
+    <label>OpenAI API Key<input name="openai_api_key" value="<%= settings.openai_api_key || '' %>" /></label>
+    <label>ElevenLabs API Key<input name="elevenlabs_api_key" value="<%= settings.elevenlabs_api_key || '' %>" /></label>
+    <button>Guardar</button>
+  </form>
+</section>
+<%- include('partials-footer') %>

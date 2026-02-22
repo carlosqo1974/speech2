@@ -1,0 +1,36 @@
+<%- include('partials-header') %>
+<h1>Reportes</h1>
+<section class="card">
+  <form method="get" action="/reports" class="filters">
+    <select name="campaign_id">
+      <option value="">Todas las campañas</option>
+      <% campaigns.forEach(c => { %>
+        <option value="<%= c.id %>" <%= String(filters.campaign_id||'')===String(c.id)?'selected':'' %>><%= c.name %></option>
+      <% }) %>
+    </select>
+    <input type="date" name="date_from" value="<%= filters.date_from || '' %>" />
+    <input type="date" name="date_to" value="<%= filters.date_to || '' %>" />
+    <select name="status">
+      <option value="">Todos</option>
+      <% ['pendiente','procesando','evaluando','completado','error'].forEach(s=>{ %>
+        <option value="<%= s %>" <%= filters.status===s?'selected':'' %>><%= s %></option>
+      <% }) %>
+    </select>
+    <button>Buscar</button>
+  </form>
+</section>
+<section class="card">
+  <table>
+    <tr><th>ID</th><th>Campaña</th><th>Fecha llamada</th><th>Estado</th><th>Acción</th></tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.id %></td>
+        <td><%= r.campaign_name %></td>
+        <td><%= r.call_datetime ? new Date(r.call_datetime).toLocaleString() : '-' %></td>
+        <td><%= r.status %></td>
+        <td><a href="/reports/<%= r.id %>">🔍 Ver</a></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('partials-footer') %>

@@ -1,0 +1,22 @@
+<%- include('partials-header') %>
+<h1>Campañas</h1>
+<div class="split">
+  <section class="card">
+    <h2>Nueva campaña</h2>
+    <form method="post" action="/campaigns" class="form-grid">
+      <label>Nombre<input name="name" required /></label>
+      <label>Descripción<textarea name="description"></textarea></label>
+      <label>Prompt general<textarea name="general_prompt" required></textarea></label>
+      <button>Crear</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Listado</h2>
+    <ul class="list">
+    <% campaigns.forEach(c => { %>
+      <li><a href="/campaigns/<%= c.id %>"><%= c.name %></a> - <small><%= c.description %></small></li>
+    <% }) %>
+    </ul>
+  </section>
+</div>
+<%- include('partials-footer') %>

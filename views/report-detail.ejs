@@ -1,0 +1,29 @@
+<%- include('partials-header') %>
+<h1>Detalle de audio #<%= recording.id %></h1>
+<section class="card">
+  <h2>Resumen</h2>
+  <p><strong>Campaña:</strong> <%= recording.campaign_name %></p>
+  <p><strong>Estado:</strong> <%= recording.status %></p>
+  <% if (recording.error_message) { %>
+    <p class="error"><strong>Error:</strong> <%= recording.error_message %></p>
+  <% } %>
+</section>
+<section class="card">
+  <h2>📝 Transcripción</h2>
+  <pre><%= recording.transcript || 'Aún no disponible.' %></pre>
+</section>
+<section class="card">
+  <h2>Parámetros evaluados</h2>
+  <table>
+    <tr><th>Parámetro</th><th>Tipo</th><th>Resultado</th><th>Motivo</th></tr>
+    <% results.forEach(r => { %>
+      <tr>
+        <td><%= r.parameter_name %></td>
+        <td><%= r.result_type %></td>
+        <td><%= r.result_type === 'discreto' ? r.discrete_result : r.free_result %></td>
+        <td><%= r.reasoning %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('partials-footer') %>

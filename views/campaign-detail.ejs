@@ -1,0 +1,30 @@
+<%- include('partials-header') %>
+<h1><%= campaign.name %></h1>
+<p><%= campaign.description %></p>
+<section class="card">
+  <h2>Prompt general</h2>
+  <pre><%= campaign.general_prompt %></pre>
+</section>
+<section class="card">
+  <h2>Agregar parámetro</h2>
+  <form method="post" action="/campaigns/<%= campaign.id %>/parameters" class="form-grid">
+    <label>Nombre<input name="name" required /></label>
+    <label>Prompt del parámetro<textarea name="prompt" required></textarea></label>
+    <label>Tipo de resultado
+      <select name="result_type">
+        <option value="discreto">Discreto (Cumple / No Cumple)</option>
+        <option value="libre">Libre</option>
+      </select>
+    </label>
+    <button>Agregar</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Parámetros</h2>
+  <table><tr><th>Nombre</th><th>Tipo</th><th>Prompt</th></tr>
+    <% parameters.forEach(p => { %>
+      <tr><td><%= p.name %></td><td><%= p.result_type %></td><td><%= p.prompt %></td></tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('partials-footer') %>

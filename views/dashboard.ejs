@@ -1,0 +1,9 @@
+<%- include('partials-header') %>
+<h1>Panel principal</h1>
+<div class="grid-4">
+  <article class="kpi"><h3>Campañas</h3><p><%= kpis.campaigns %></p></article>
+  <article class="kpi"><h3>Audios</h3><p><%= kpis.recordings %></p></article>
+  <article class="kpi"><h3>Procesados</h3><p><%= kpis.completed %></p></article>
+  <article class="kpi"><h3>Usuarios</h3><p><%= kpis.users %></p></article>
+</div>
+<%- include('partials-footer') %>

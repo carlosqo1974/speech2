@@ -1,0 +1,28 @@
+<%- include('partials-header') %>
+<h1>Usuarios</h1>
+<div class="split">
+  <section class="card">
+    <h2>Crear usuario</h2>
+    <form method="post" action="/users" class="form-grid">
+      <label>Nombre<input name="name" required /></label>
+      <label>Email<input type="email" name="email" required /></label>
+      <label>Contraseña<input type="password" name="password" required /></label>
+      <label>Rol
+        <select name="role">
+          <option value="monitor">monitor</option>
+          <option value="admin">admin</option>
+        </select>
+      </label>
+      <button>Guardar</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Listado</h2>
+    <table><tr><th>Nombre</th><th>Email</th><th>Rol</th></tr>
+      <% users.forEach(u => { %>
+        <tr><td><%= u.name %></td><td><%= u.email %></td><td><%= u.role %></td></tr>
+      <% }) %>
+    </table>
+  </section>
+</div>
+<%- include('partials-footer') %>

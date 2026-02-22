@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speech Analytics</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <% if (user) { %>
+  <header class="topbar">
+    <div><strong>Speech Analytics CC</strong></div>
+    <nav>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/campaigns">Campañas</a>
+      <a href="/recordings/upload">Subir audio</a>
+      <a href="/reports">Reportes</a>
+      <a href="/profile/password">Mi clave</a>
+      <% if (user.role === 'admin') { %>
+        <a href="/users">Usuarios</a>
+        <a href="/settings">API Keys</a>
+      <% } %>
+      <form action="/logout" method="post" class="inline">
+        <button type="submit">Salir</button>
+      </form>
+    </nav>
+  </header>
+  <% } %>
+  <main class="container">

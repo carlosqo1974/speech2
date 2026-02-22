@@ -1,0 +1,17 @@
+<%- include('partials-header') %>
+<h1>Subir grabación</h1>
+<section class="card">
+  <form method="post" action="/recordings/upload" enctype="multipart/form-data" class="form-grid">
+    <label>Campaña
+      <select name="campaign_id" required>
+        <% campaigns.forEach(c => { %>
+          <option value="<%= c.id %>"><%= c.name %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Fecha/hora de llamada<input type="datetime-local" name="call_datetime" required /></label>
+    <label>Audio<input type="file" name="audio" accept="audio/*" required /></label>
+    <button>Subir y procesar</button>
+  </form>
+</section>
+<%- include('partials-footer') %>

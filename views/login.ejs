@@ -1,0 +1,11 @@
+<%- include('partials-header') %>
+<section class="card narrow">
+  <h1>Ingreso</h1>
+  <% if (typeof error !== 'undefined') { %><p class="error"><%= error %></p><% } %>
+  <form method="post" action="/login" class="form-grid">
+    <label>Email<input type="email" name="email" required /></label>
+    <label>Contraseña<input type="password" name="password" required /></label>
+    <button type="submit">Entrar</button>
+  </form>
+</section>
+<%- include('partials-footer') %>
